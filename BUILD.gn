@@ -49,7 +49,7 @@ copy("copy_curlbuild") {
     "include/curl/curlbuild.h.fuchsia",
   ]
   outputs = [
-    "$target_out_dir/curlbuild.h",
+    "$target_out_dir/curl/curlbuild.h",
   ]
 }
 
