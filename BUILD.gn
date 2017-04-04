@@ -30,6 +30,7 @@ config("curl_config") {
   include_dirs = [
     "include",
     "$target_out_dir",
+    "$target_out_dir/curl",
   ]
 }
 
