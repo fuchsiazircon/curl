@@ -54,7 +54,7 @@ copy("copy_curlbuild") {
   ]
 }
 
-static_library("libcurl") {
+shared_library("libcurl") {
   sources = [
     "lib/amigaos.c",
     "lib/amigaos.h",
@@ -304,6 +304,7 @@ static_library("libcurl") {
   ]
   defines = [
     "BUILDING_LIBCURL",
+    "CURL_HIDDEN_SYMBOLS",
     "HAVE_CONFIG_H",
   ]
   include_dirs = [ "lib" ]
