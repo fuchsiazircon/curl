@@ -307,6 +307,9 @@ shared_library("libcurl") {
     "CURL_HIDDEN_SYMBOLS",
     "HAVE_CONFIG_H",
   ]
+  if (is_linux) {
+    defines += [ "_GNU_SOURCE" ]
+  }
   include_dirs = [ "lib" ]
   public_configs = [ ":curl_config" ]
 }
@@ -409,5 +412,8 @@ executable("curl") {
     "//third_party/zlib",
   ]
   defines = [ "HAVE_CONFIG_H" ]
+  if (is_linux) {
+    defines += [ "_GNU_SOURCE" ]
+  }
   include_dirs = [ "lib" ]
 }
