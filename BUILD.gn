@@ -26,6 +26,23 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import("//packages/package.gni")
+
+package("curl") {
+  deps = [
+    ":curl_bin",
+    ":libcurl",
+  ]
+
+  binaries = [ {
+        name = "curl"
+      } ]
+
+  libraries = [ {
+        name = "libcurl.so"
+      } ]
+}
+
 config("curl_config") {
   include_dirs = [
     "include",
@@ -314,7 +331,8 @@ shared_library("libcurl") {
   public_configs = [ ":curl_config" ]
 }
 
-executable("curl") {
+executable("curl_bin") {
+  output_name = "curl"
   sources = [
     "lib/curl_setup.h",
     "lib/nonblock.c",
