@@ -26,6 +26,7 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import("//build/toolchain/shared.gni")
 import("//packages/package.gni")
 
 package("curl") {
@@ -51,8 +52,16 @@ config("curl_config") {
   ]
 }
 
+group("libcurl") {
+  public_configs = [ ":curl_config" ]
+
+  public_deps = [
+    ":libcurl_lib($shared_toolchain)",
+  ]
+}
+
 copy("copy_curl_config") {
-  visibility = [ ":libcurl" ]
+  visibility = [ ":libcurl_lib" ]
   sources = [
     "lib/curl_config.h.fuchsia",
   ]
@@ -62,7 +71,7 @@ copy("copy_curl_config") {
 }
 
 copy("copy_curlbuild") {
-  visibility = [ ":libcurl" ]
+  visibility = [ ":libcurl_lib" ]
   sources = [
     "include/curl/curlbuild.h.fuchsia",
   ]
@@ -71,7 +80,11 @@ copy("copy_curlbuild") {
   ]
 }
 
-shared_library("libcurl") {
+shared_library("libcurl_lib") {
+  visibility = [ ":*" ]
+
+  output_name = "curl"
+
   sources = [
     "lib/amigaos.c",
     "lib/amigaos.h",
