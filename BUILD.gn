@@ -29,6 +29,8 @@
 import("//packages/package.gni")
 
 package("curl") {
+  system_image = true
+
   deps = [
     ":curl_bin",
     ":libcurl",
