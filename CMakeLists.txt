@@ -37,6 +37,12 @@ file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/include/curl/curlbuild.h.cobalt
 file(RENAME ${CMAKE_CURRENT_BINARY_DIR}/curlbuild.h.cobalt
             ${CMAKE_CURRENT_BINARY_DIR}/curlbuild.h)
 
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/include/curl/curlbuild.h.cobalt
+     DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/curl)
+
+file(RENAME ${CMAKE_CURRENT_BINARY_DIR}/curl/curlbuild.h.cobalt
+            ${CMAKE_CURRENT_BINARY_DIR}/curl/curlbuild.h)
+
 include_directories("include")
 include_directories("lib")
 include_directories(BEFORE SYSTEM  ${OPENSSL_INCLUDE_DIR})
