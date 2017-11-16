@@ -33,15 +33,10 @@ package("curl") {
 
   deps = [
     ":curl_bin",
-    ":libcurl",
   ]
 
   binaries = [ {
         name = "curl"
-      } ]
-
-  libraries = [ {
-        name = "libcurl.so"
       } ]
 }
 
