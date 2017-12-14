@@ -46,6 +46,7 @@ file(RENAME ${CMAKE_CURRENT_BINARY_DIR}/curl/curlbuild.h.cobalt
 include_directories("include")
 include_directories("lib")
 include_directories(BEFORE SYSTEM  ${OPENSSL_INCLUDE_DIR})
+include_directories(BEFORE SYSTEM  ${ZLIB_INCLUDE_DIR})
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 add_library(curl
   "lib/amigaos.c"
