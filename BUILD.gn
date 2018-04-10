@@ -29,7 +29,7 @@
 import("//build/package.gni")
 
 package("curl") {
-  system_image = true
+  deprecated_system_image = true
 
   deps = [
     ":curl_bin",
