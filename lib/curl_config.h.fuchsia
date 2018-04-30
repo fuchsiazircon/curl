@@ -2,7 +2,7 @@
 /* lib/curl_config.h.in.  Generated from configure.ac by autoheader.  */
 
 /* Location of default ca bundle */
-/* #undef CURL_CA_BUNDLE */
+#define CURL_CA_BUNDLE "/config/ssl/cert.pem"
 
 /* define "1" to use built in CA store of SSL library */
 #define CURL_CA_FALLBACK 1
