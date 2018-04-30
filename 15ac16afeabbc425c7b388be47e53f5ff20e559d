@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d77ed232_a0dd0212",
+        "filename": "lib/curl_config.h.fuchsia",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2018-04-30T22:40:22Z",
+      "side": 1,
+      "message": "I\u0027d prefer this to be the crypto provider\u0027s default, i.e. come from BoringSSL.  That way if it changes (again) we only have to modify one location.\n\nIf we have to explicitly change it to unblock curl until upstream Boring changes, that\u0027s fine, but let\u0027s leave a comment and a bug to come back and reset it.",
+      "revId": "15ac16afeabbc425c7b388be47e53f5ff20e559d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
