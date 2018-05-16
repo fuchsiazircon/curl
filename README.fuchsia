@@ -1,6 +1,7 @@
 Name: curl
 URL: https://curl.haxx.se/
-Upstream git: https://github.com/curl/curl
+License File: COPYING
+Upstream Git: https://github.com/curl/curl
 Description:
 
 Curl is a command-line tool for transferring data specified with URL
