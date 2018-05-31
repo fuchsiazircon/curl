@@ -58,16 +58,6 @@ copy("copy_curl_config") {
   ]
 }
 
-copy("copy_curlbuild") {
-  visibility = [ ":*" ]
-  sources = [
-    "include/curl/curlbuild.h.fuchsia",
-  ]
-  outputs = [
-    "$target_out_dir/curl/curlbuild.h",
-  ]
-}
-
 shared_library("libcurl") {
   output_name = "curl"
 
@@ -90,6 +80,8 @@ shared_library("libcurl") {
     "lib/curl_addrinfo.c",
     "lib/curl_addrinfo.h",
     "lib/curl_base64.h",
+    "lib/curl_ctype.c",
+    "lib/curl_ctype.h",
     "lib/curl_des.c",
     "lib/curl_des.h",
     "lib/curl_endian.c",
@@ -114,6 +106,8 @@ shared_library("libcurl") {
     "lib/curl_ntlm_wb.c",
     "lib/curl_ntlm_wb.h",
     "lib/curl_printf.h",
+    "lib/curl_range.c",
+    "lib/curl_range.h",
     "lib/curl_rtmp.c",
     "lib/curl_rtmp.h",
     "lib/curl_sasl.c",
@@ -191,6 +185,8 @@ shared_library("libcurl") {
     "lib/md5.c",
     "lib/memdebug.c",
     "lib/memdebug.h",
+    "lib/mime.c",
+    "lib/mime.h",
     "lib/mprintf.c",
     "lib/multi.c",
     "lib/multihandle.h",
@@ -221,7 +217,11 @@ shared_library("libcurl") {
     "lib/select.h",
     "lib/sendf.c",
     "lib/sendf.h",
+    "lib/setopt.c",
+    "lib/setopt.h",
     "lib/setup-vms.h",
+    "lib/sha256.c",
+    "lib/sha256.h",
     "lib/share.c",
     "lib/share.h",
     "lib/sigpipe.h",
@@ -314,7 +314,6 @@ shared_library("libcurl") {
   ]
   deps = [
     ":copy_curl_config",
-    ":copy_curlbuild",
     "//third_party/boringssl",
     "//third_party/zlib",
   ]
@@ -333,6 +332,8 @@ shared_library("libcurl") {
 executable("curl_bin") {
   output_name = "curl"
   sources = [
+    "lib/curl_ctype.c",
+    "lib/curl_ctype.h",
     "lib/curl_setup.h",
     "lib/nonblock.c",
     "lib/nonblock.h",
@@ -368,6 +369,8 @@ executable("curl_bin") {
     "src/tool_doswin.h",
     "src/tool_easysrc.c",
     "src/tool_easysrc.h",
+    "src/tool_filetime.c",
+    "src/tool_filetime.h",
     "src/tool_formparse.c",
     "src/tool_formparse.h",
     "src/tool_getparam.c",
@@ -388,8 +391,6 @@ executable("curl_bin") {
     "src/tool_main.h",
     "src/tool_metalink.c",
     "src/tool_metalink.h",
-    "src/tool_mfiles.c",
-    "src/tool_mfiles.h",
     "src/tool_msgs.c",
     "src/tool_msgs.h",
     "src/tool_operate.c",
@@ -417,8 +418,6 @@ executable("curl_bin") {
     "src/tool_version.h",
     "src/tool_vms.c",
     "src/tool_vms.h",
-    "src/tool_writeenv.c",
-    "src/tool_writeenv.h",
     "src/tool_writeout.c",
     "src/tool_writeout.h",
     "src/tool_xattr.c",
@@ -426,7 +425,6 @@ executable("curl_bin") {
   ]
   deps = [
     ":copy_curl_config",
-    ":copy_curlbuild",
     ":libcurl",
     "//third_party/zlib",
   ]
