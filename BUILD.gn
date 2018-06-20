@@ -68,7 +68,7 @@ copy("copy_curlbuild") {
   ]
 }
 
-shared_library("libcurl") {
+target(default_library_type, "libcurl") {
   output_name = "curl"
 
   sources = [

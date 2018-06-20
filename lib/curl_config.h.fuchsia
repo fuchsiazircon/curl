@@ -800,7 +800,21 @@
 #define NTLM_WB_FILE "/usr/bin/ntlm_auth"
 
 /* cpu-machine-OS */
-#define OS "x86_64-fuchsia-elf"
+#if defined(__x86_64__)
+# if defined(__Fuchsia__)
+#  define OS "x86_64-fuchsia"
+# elif defined(__linux__)
+#  define OS "x86_64-linux-gnu"
+# elif defined(__APPLE__)
+#  define OS "x86_64-apple-darwin"
+# endif
+#elif defined(__aarch64__)
+# if defined(__Fuchsia__)
+#  define OS "aarch64-fuchsia"
+# elif defined(__linux__)
+#  define OS "aarch64-linux-gnu"
+# endif
+#endif
 
 /* Name of package */
 #define PACKAGE "curl"
