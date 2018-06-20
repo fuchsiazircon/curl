@@ -50,9 +50,15 @@ config("curl_config") {
 
 copy("copy_curl_config") {
   visibility = [ ":*" ]
-  sources = [
-    "lib/curl_config.h.fuchsia",
-  ]
+  if (is_fuchsia) {
+    sources = [
+      "lib/curl_config.h.fuchsia",
+    ]
+  } else {
+    sources = [
+      "lib/curl_config.h",
+    ]
+  }
   outputs = [
     "$target_out_dir/curl_config.h",
   ]
@@ -60,15 +66,30 @@ copy("copy_curl_config") {
 
 copy("copy_curlbuild") {
   visibility = [ ":*" ]
-  sources = [
-    "include/curl/curlbuild.h.fuchsia",
-  ]
+  if (is_fuchsia) {
+    sources = [
+      "include/curl/curlbuild.h.fuchsia",
+    ]
+  } else {
+    sources = [
+      "include/curl/curlbuild.h",
+    ]
+  }
   outputs = [
     "$target_out_dir/curl/curlbuild.h",
   ]
 }
 
-shared_library("libcurl") {
+group("curl_settings") {
+  visibility = [ ":*" ]
+  public_configs = [ ":curl_config" ]
+  deps = [
+    ":copy_curl_config",
+    ":copy_curlbuild",
+  ]
+}
+
+target(default_library_type, "libcurl") {
   output_name = "curl"
 
   sources = [
@@ -313,8 +334,7 @@ shared_library("libcurl") {
     "lib/x509asn1.h",
   ]
   deps = [
-    ":copy_curl_config",
-    ":copy_curlbuild",
+    ":curl_settings",
     "//third_party/boringssl",
     "//third_party/zlib",
   ]
