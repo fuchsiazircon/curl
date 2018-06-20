@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c67767d_9d905475",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-06-20T19:53:13Z",
+      "side": 1,
+      "message": "I don\u0027t see why these need to be in public_deps.  If there\u0027s a good reason, then explain it in a comment.",
+      "range": {
+        "startLine": 315,
+        "startChar": 2,
+        "endLine": 315,
+        "endChar": 13
+      },
+      "revId": "cd6a16406faa5b32963063723b341170728ea646",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b93102_8ff32fe3",
+        "filename": "lib/curl_config.h.fuchsia",
+        "patchSetId": 4
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-06-20T19:53:13Z",
+      "side": 1,
+      "message": "This presupposes that all the settings for Fuchsia are appropriate for hosts, which seems unlikely.  Probably simplest to just configure-generate one for each target and put them in separate files.",
+      "revId": "cd6a16406faa5b32963063723b341170728ea646",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
