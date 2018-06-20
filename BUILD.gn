@@ -50,9 +50,15 @@ config("curl_config") {
 
 copy("copy_curl_config") {
   visibility = [ ":*" ]
-  sources = [
-    "lib/curl_config.h.fuchsia",
-  ]
+  if (is_fuchsia) {
+    sources = [
+      "lib/curl_config.h.fuchsia",
+    ]
+  } else {
+    sources = [
+      "lib/curl_config.h",
+    ]
+  }
   outputs = [
     "$target_out_dir/curl_config.h",
   ]
@@ -60,15 +66,21 @@ copy("copy_curl_config") {
 
 copy("copy_curlbuild") {
   visibility = [ ":*" ]
-  sources = [
-    "include/curl/curlbuild.h.fuchsia",
-  ]
+  if (is_fuchsia) {
+    sources = [
+      "include/curl/curlbuild.h.fuchsia",
+    ]
+  } else {
+    sources = [
+      "include/curl/curlbuild.h",
+    ]
+  }
   outputs = [
     "$target_out_dir/curl/curlbuild.h",
   ]
 }
 
-shared_library("libcurl") {
+target(default_library_type, "libcurl") {
   output_name = "curl"
 
   sources = [
