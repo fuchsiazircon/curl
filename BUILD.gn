@@ -43,8 +43,8 @@ package("curl") {
 config("curl_config") {
   include_dirs = [
     "include",
-    "$target_out_dir",
-    "$target_out_dir/curl",
+    "$target_gen_dir",
+    "$target_gen_dir/curl",
   ]
 }
 
@@ -54,7 +54,7 @@ copy("copy_curl_config") {
     "lib/curl_config.h.fuchsia",
   ]
   outputs = [
-    "$target_out_dir/curl_config.h",
+    "$target_gen_dir/curl_config.h",
   ]
 }
 
@@ -64,11 +64,11 @@ copy("copy_curlbuild") {
     "include/curl/curlbuild.h.fuchsia",
   ]
   outputs = [
-    "$target_out_dir/curl/curlbuild.h",
+    "$target_gen_dir/curl/curlbuild.h",
   ]
 }
 
-shared_library("libcurl") {
+target(default_library_type, "libcurl") {
   output_name = "curl"
 
   sources = [
@@ -312,7 +312,7 @@ shared_library("libcurl") {
     "lib/x509asn1.c",
     "lib/x509asn1.h",
   ]
-  deps = [
+  public_deps = [
     ":copy_curl_config",
     ":copy_curlbuild",
     "//third_party/boringssl",
