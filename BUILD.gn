@@ -35,40 +35,54 @@ package("curl") {
     ":curl_bin",
   ]
 
-  binaries = [ {
-        name = "curl"
-      } ]
+  binaries = [
+    {
+      name = "curl"
+    },
+  ]
 }
 
 config("curl_config") {
   include_dirs = [
     "include",
-    "$target_out_dir",
-    "$target_out_dir/curl",
+    "$target_gen_dir",
+    "$target_gen_dir/curl",
   ]
 }
 
 copy("copy_curl_config") {
   visibility = [ ":*" ]
-  sources = [
-    "lib/curl_config.h.fuchsia",
-  ]
+  if (is_fuchsia) {
+    sources = [
+      "lib/curl_config.h.fuchsia",
+    ]
+  } else {
+    sources = [
+      "lib/curl_config.h",
+    ]
+  }
   outputs = [
-    "$target_out_dir/curl_config.h",
+    "$target_gen_dir/curl_config.h",
   ]
 }
 
 copy("copy_curlbuild") {
   visibility = [ ":*" ]
-  sources = [
-    "include/curl/curlbuild.h.fuchsia",
-  ]
+  if (is_fuchsia) {
+    sources = [
+      "include/curl/curlbuild.h.fuchsia",
+    ]
+  } else {
+    sources = [
+      "include/curl/curlbuild.h",
+    ]
+  }
   outputs = [
-    "$target_out_dir/curl/curlbuild.h",
+    "$target_gen_dir/curl/curlbuild.h",
   ]
 }
 
-shared_library("libcurl") {
+target(default_library_type, "libcurl") {
   output_name = "curl"
 
   sources = [
