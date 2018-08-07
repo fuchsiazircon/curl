@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7744eb9b_d5ad7777",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2018-08-07T00:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c67767d_9d905475",
+      "range": {
+        "startLine": 315,
+        "startChar": 2,
+        "endLine": 315,
+        "endChar": 13
+      },
+      "revId": "cd6a16406faa5b32963063723b341170728ea646",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47b93102_8ff32fe3",
         "filename": "lib/curl_config.h.fuchsia",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "cd6a16406faa5b32963063723b341170728ea646",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c00ef43_ab46c984",
+        "filename": "lib/curl_config.h.fuchsia",
+        "patchSetId": 4
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2018-08-07T00:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b93102_8ff32fe3",
+      "revId": "cd6a16406faa5b32963063723b341170728ea646",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
