@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8c50b54_0e1210c4",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-08-11T22:17:14Z",
+      "side": 1,
+      "message": "Comment why public_deps is needed (I presume because libcurl public headers include ssl/zlib public headers).",
+      "revId": "dff57218c4811b531c8a509883c4fb1c4a08de53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62570e48_ed62b477",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2018-08-11T22:17:14Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "dff57218c4811b531c8a509883c4fb1c4a08de53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
