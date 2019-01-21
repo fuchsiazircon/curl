@@ -58,7 +58,7 @@ copy("copy_curl_config") {
     ]
   } else {
     sources = [
-      "lib/curl_config.h",
+      "lib/curl_config.h.host",
     ]
   }
   outputs = [
@@ -342,6 +342,12 @@ target(default_library_type, "libcurl") {
   }
   include_dirs = [ "lib" ]
   public_configs = [ ":curl_config" ]
+  configs += [ ":suppress_warnings" ]
+}
+
+config("suppress_warnings") {
+  visibility = [ ":*" ]
+  cflags = [ "-Wno-string-plus-int" ]
 }
 
 executable("curl_bin") {
