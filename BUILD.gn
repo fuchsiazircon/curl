@@ -29,8 +29,6 @@
 import("//build/package.gni")
 
 package("curl") {
-  deprecated_system_image = true
-
   deps = [
     ":curl_bin",
   ]
@@ -38,6 +36,7 @@ package("curl") {
   binaries = [
     {
       name = "curl"
+      shell = true
     },
   ]
 }
