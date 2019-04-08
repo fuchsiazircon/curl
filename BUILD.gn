@@ -55,6 +55,10 @@ copy("copy_curl_config") {
     sources = [
       "lib/curl_config.h.fuchsia",
     ]
+  } else if (is_mac){
+    sources = [
+      "lib/curl_config.h.mac_host",
+    ]
   } else {
     sources = [
       "lib/curl_config.h.host",
