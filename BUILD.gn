@@ -26,19 +26,21 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-import("//build/package.gni")
+if (is_fuchsia) {
+  import("//build/package.gni")
 
-package("curl") {
-  deps = [
-    ":curl_bin",
-  ]
+  package("curl") {
+    deps = [
+      ":curl_bin",
+    ]
 
-  binaries = [
-    {
-      name = "curl"
-      shell = true
-    },
-  ]
+    binaries = [
+      {
+        name = "curl"
+        shell = true
+      },
+    ]
+  }
 }
 
 config("curl_config") {
