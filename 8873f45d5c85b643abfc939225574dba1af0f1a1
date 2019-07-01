@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f234f0d7_37bb3823",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-07-01T18:51:41Z",
+      "side": 1,
+      "message": "Will this work if is_fuchsia is false?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "8873f45d5c85b643abfc939225574dba1af0f1a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
