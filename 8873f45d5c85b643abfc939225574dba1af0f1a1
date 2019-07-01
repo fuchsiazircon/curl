@@ -22,6 +22,30 @@
       "revId": "8873f45d5c85b643abfc939225574dba1af0f1a1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b7ca339_3efdd0b4",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-01T19:11:32Z",
+      "side": 1,
+      "message": "It does in my testing.",
+      "parentUuid": "f234f0d7_37bb3823",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "8873f45d5c85b643abfc939225574dba1af0f1a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
