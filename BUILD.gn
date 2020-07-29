@@ -317,7 +317,7 @@ target(default_library_type, "libcurl") {
   ]
   deps = [
     ":copy_curl_config",
-    "//third_party/boringssl",
+    "//zircon/third_party/boringssl",
     "//third_party/zlib",
   ]
   defines = [
