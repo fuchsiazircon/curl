@@ -30,9 +30,7 @@ if (is_fuchsia) {
   import("//build/package.gni")
 
   package("curl") {
-    deps = [
-      ":curl_bin",
-    ]
+    deps = [ ":curl_bin" ]
 
     binaries = [
       {
@@ -54,17 +52,11 @@ config("curl_config") {
 copy("copy_curl_config") {
   visibility = [ ":*" ]
   if (is_fuchsia) {
-    sources = [
-      "lib/curl_config.h.fuchsia",
-    ]
+    sources = [ "lib/curl_config.h.fuchsia" ]
   } else {
-    sources = [
-      "lib/curl_config.h.host",
-    ]
+    sources = [ "lib/curl_config.h.host" ]
   }
-  outputs = [
-    "$target_gen_dir/curl_config.h",
-  ]
+  outputs = [ "$target_gen_dir/curl_config.h" ]
 }
 
 target(default_library_type, "libcurl") {
@@ -76,8 +68,8 @@ target(default_library_type, "libcurl") {
     "lib/amigaos.h",
     "lib/arpa_telnet.h",
     "lib/asyn-ares.c",
-    "lib/asyn.h",
     "lib/asyn-thread.c",
+    "lib/asyn.h",
     "lib/base64.c",
     "lib/conncache.c",
     "lib/conncache.h",
@@ -98,10 +90,10 @@ target(default_library_type, "libcurl") {
     "lib/curl_endian.h",
     "lib/curl_fnmatch.c",
     "lib/curl_fnmatch.h",
-    "lib/curl_gethostname.c",
-    "lib/curl_gethostname.h",
     "lib/curl_get_line.c",
     "lib/curl_get_line.h",
+    "lib/curl_gethostname.c",
+    "lib/curl_gethostname.h",
     "lib/curl_gssapi.c",
     "lib/curl_gssapi.h",
     "lib/curl_hmac.h",
@@ -164,19 +156,19 @@ target(default_library_type, "libcurl") {
     "lib/hostasyn.c",
     "lib/hostcheck.c",
     "lib/hostcheck.h",
-    "lib/hostip4.c",
-    "lib/hostip6.c",
     "lib/hostip.c",
     "lib/hostip.h",
+    "lib/hostip4.c",
+    "lib/hostip6.c",
     "lib/hostsyn.c",
+    "lib/http.c",
+    "lib/http.h",
     "lib/http2.c",
     "lib/http2.h",
-    "lib/http.c",
     "lib/http_chunks.c",
     "lib/http_chunks.h",
     "lib/http_digest.c",
     "lib/http_digest.h",
-    "lib/http.h",
     "lib/http_negotiate.c",
     "lib/http_negotiate.h",
     "lib/http_ntlm.c",
@@ -247,8 +239,8 @@ target(default_library_type, "libcurl") {
     "lib/smtp.h",
     "lib/sockaddr.h",
     "lib/socks.c",
-    "lib/socks_gssapi.c",
     "lib/socks.h",
+    "lib/socks_gssapi.c",
     "lib/socks_sspi.c",
     "lib/speedcheck.c",
     "lib/speedcheck.h",
@@ -274,10 +266,10 @@ target(default_library_type, "libcurl") {
     "lib/timeval.h",
     "lib/transfer.c",
     "lib/transfer.h",
-    "lib/urlapi.c",
     "lib/url.c",
-    "lib/urldata.h",
     "lib/url.h",
+    "lib/urlapi.c",
+    "lib/urldata.h",
     "lib/vauth/cleartext.c",
     "lib/vauth/cram.c",
     "lib/vauth/digest.c",
@@ -335,15 +327,18 @@ target(default_library_type, "libcurl") {
 
 config("suppress_warnings") {
   visibility = [ ":*" ]
-  cflags = [ "-Wno-string-plus-int" ]
+  cflags = [
+    "-Wno-string-plus-int",
+    "-Wno-conversion",
+  ]
 }
 
 executable("curl_bin") {
   output_name = "curl"
   sources = [
-    "lib/curl_setup.h",
     "lib/curl_ctype.c",
     "lib/curl_ctype.h",
+    "lib/curl_setup.h",
     "lib/nonblock.c",
     "lib/nonblock.h",
     "lib/strtoofft.c",
@@ -446,4 +441,5 @@ executable("curl_bin") {
     defines += [ "_GNU_SOURCE" ]
   }
   include_dirs = [ "lib" ]
+  configs += [ ":suppress_warnings" ]
 }
