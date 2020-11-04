@@ -330,6 +330,7 @@ config("suppress_warnings") {
   cflags = [
     "-Wno-string-plus-int",
     "-Wno-conversion",
+    "-Wno-implicit-fallthrough",
   ]
 }
 
