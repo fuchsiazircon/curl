@@ -27,17 +27,10 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 if (is_fuchsia) {
-  import("//build/package.gni")
+  import("//src/sys/build/components.gni")
 
-  package("curl") {
+  fuchsia_shell_package("curl") {
     deps = [ ":curl_bin" ]
-
-    binaries = [
-      {
-        name = "curl"
-        shell = true
-      },
-    ]
   }
 }
 
