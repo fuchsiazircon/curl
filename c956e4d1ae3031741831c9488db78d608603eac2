@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df4c3a8_b2b11366",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2021-05-19T22:11:43Z",
+      "side": 1,
+      "message": "could this link to somewhere public (i.e. on fuchsia.dev or a public markdown file in the repo somewhere)?",
+      "revId": "c956e4d1ae3031741831c9488db78d608603eac2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
