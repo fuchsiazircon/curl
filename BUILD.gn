@@ -315,7 +315,11 @@ target(default_library_type, "libcurl") {
   }
   include_dirs = [ "lib" ]
   public_configs = [ ":curl_config" ]
-  configs += [ ":suppress_warnings" ]
+  configs += [
+    # TODO(fxbug.dev/90156): Roll cURL and remove.
+    "//build/config:temporarily_disable_tsan_do_not_use",
+    ":suppress_warnings",
+  ]
 }
 
 config("suppress_warnings") {
