@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a6df4e_8edb022f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 61414
+      },
+      "writtenOn": "2021-12-28T22:01:25Z",
+      "side": 1,
+      "message": "Could you please add 67716 and 67717 here too? Thanks!",
+      "revId": "6db91611cfac67587dd9ac401c0a5d2856590b1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
