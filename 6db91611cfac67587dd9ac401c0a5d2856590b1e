@@ -16,6 +16,41 @@
       "message": "Could you please add 67716 and 67717 here too? Thanks!",
       "revId": "6db91611cfac67587dd9ac401c0a5d2856590b1e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3b7933_26094874",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-12-29T00:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a6df4e_8edb022f",
+      "revId": "6db91611cfac67587dd9ac401c0a5d2856590b1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341fd681_b6326dc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-12-29T00:33:20Z",
+      "side": 1,
+      "message": "This doesn\u0027t build.\nI suspect the issue is either with the BUILD.gn file (which I tried to update, but I don\u0027t know if I did it correcftly) or with the config.h.* file(s) (which are generated somehow but it doesn\u0027t say how).\n+sadmac who is the last person to successfully bump libcurl and might be able to explain how to do this correctly.",
+      "revId": "6db91611cfac67587dd9ac401c0a5d2856590b1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
