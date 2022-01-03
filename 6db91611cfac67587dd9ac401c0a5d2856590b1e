@@ -51,6 +51,24 @@
       "message": "This doesn\u0027t build.\nI suspect the issue is either with the BUILD.gn file (which I tried to update, but I don\u0027t know if I did it correcftly) or with the config.h.* file(s) (which are generated somehow but it doesn\u0027t say how).\n+sadmac who is the last person to successfully bump libcurl and might be able to explain how to do this correctly.",
       "revId": "6db91611cfac67587dd9ac401c0a5d2856590b1e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b3e0b3_17282cde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2022-01-03T23:39:51Z",
+      "side": 1,
+      "message": "I don\u0027t know how to regenerate lib/curl_config.h.fuchsia and lib/curl_config.h.host, or how they were originally generated with autoconf.\n\nI see that some other third_party repos have a regen.sh script that leans on //scripts/autoconf/regen.sh. Pretty cool! Maybe we could add something like this? That\u0027d really help when uprev\u0027ing curl in an emergency.",
+      "parentUuid": "341fd681_b6326dc8",
+      "revId": "6db91611cfac67587dd9ac401c0a5d2856590b1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
