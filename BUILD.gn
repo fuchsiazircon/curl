@@ -323,6 +323,8 @@ target(default_library_type, "libcurl") {
   ]
   if (is_linux) {
     defines += [ "_GNU_SOURCE" ]
+  } else if (is_mac) {
+    frameworks = [ "SystemConfiguration.framework" ]
   }
   include_dirs = [ "lib" ]
   public_configs = [ ":curl_config" ]
@@ -444,6 +446,8 @@ executable("curl_bin") {
   defines = [ "HAVE_CONFIG_H" ]
   if (is_linux) {
     defines += [ "_GNU_SOURCE" ]
+  } else if (is_mac) {
+    frameworks = [ "SystemConfiguration.framework" ]
   }
   include_dirs = [ "lib" ]
   configs += [ ":suppress_warnings" ]
