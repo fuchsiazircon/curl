@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a0b912_e7fa3302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63004
+      },
+      "writtenOn": "2022-08-30T05:04:53Z",
+      "side": 1,
+      "message": "The tests that failed are ones that I manually selected incorrectly - I\u0027m unsure of what the state of these tests are, but they are not run in normal CQ runs. This change will be tested against the normal set of CQ tests in https://turquoise-internal-review.googlesource.com/c/integration/+/576632 ",
+      "revId": "982d0e96e306a587a8c7fcac01008d252c1ecef6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
