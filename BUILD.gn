@@ -40,7 +40,7 @@ config("curl_config") {
     "$target_gen_dir",
     "$target_gen_dir/curl",
   ]
-  defines = [ "BUILDING_LIBCURL" ]
+  defines = [ "CURL_NO_OLDIES" ]
 }
 
 copy("copy_curl_config") {
@@ -318,6 +318,7 @@ target(default_library_type, "libcurl") {
     "//third_party/zlib",
   ]
   defines = [
+    "BUILDING_LIBCURL",
     "CURL_HIDDEN_SYMBOLS",
     "HAVE_CONFIG_H",
   ]
@@ -451,4 +452,10 @@ executable("curl_bin") {
   }
   include_dirs = [ "lib" ]
   configs += [ ":suppress_warnings" ]
+
+  # Note that the curl binary explicitly defines CURL_NO_OLDIES in one of its
+  # headers, so to ensure we don't redefine it in that header, make sure we
+  # undefine the define implicitly added via curl_config via libcurl's
+  # public_configs.
+  cflags = [ "-UCURL_NO_OLDIES" ]
 }
