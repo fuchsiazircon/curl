@@ -40,7 +40,6 @@ config("curl_config") {
     "$target_gen_dir",
     "$target_gen_dir/curl",
   ]
-  defines = [ "BUILDING_LIBCURL" ]
 }
 
 copy("copy_curl_config") {
@@ -318,6 +317,7 @@ target(default_library_type, "libcurl") {
     "//third_party/zlib",
   ]
   defines = [
+    "BUILDING_LIBCURL",
     "CURL_HIDDEN_SYMBOLS",
     "HAVE_CONFIG_H",
   ]
