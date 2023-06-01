@@ -29,9 +29,7 @@
  *   https://curl.se/libcurl/
  */
 
-#ifdef CURL_NO_OLDIES
 #define CURL_STRICTER
-#endif
 
 #include "curlver.h"         /* libcurl version defines   */
 #include "system.h"          /* determine things run-time */
