@@ -16,6 +16,24 @@
       "message": "Can we avoid modifying the code and define `CURL_STRICTER` only in the GN file?",
       "revId": "529b2572d0d64b9d7b165872a2f27959fe32593d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2ca00f_282990b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25261
+      },
+      "writtenOn": "2023-06-02T05:52:04Z",
+      "side": 1,
+      "message": "So prior to this change, we can\u0027t explicitly define `CURL_STRICTER` since it\u0027s controlled by `CURL_NO_OLDIES` and we\u0027d run into a macro-redefined warning treated as error in a bunch of places. We also can\u0027t define `CURL_NO_OLDIES` because we\u0027d run into the same warning but for `third_party/curl/src/tool_setup.h` where it\u0027s explicitly defined in the source. The alternative is define `CURL_NO_OLDIES` in the curl_config and remove the explicit definition of `CURL_NO_OLDIES` in that one header.",
+      "parentUuid": "91f2619c_2b5262e2",
+      "revId": "529b2572d0d64b9d7b165872a2f27959fe32593d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
