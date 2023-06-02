@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f2619c_2b5262e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2023-06-02T04:55:56Z",
+      "side": 1,
+      "message": "Can we avoid modifying the code and define `CURL_STRICTER` only in the GN file?",
+      "revId": "529b2572d0d64b9d7b165872a2f27959fe32593d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
