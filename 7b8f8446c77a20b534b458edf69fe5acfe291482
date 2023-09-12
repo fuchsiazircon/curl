@@ -52,6 +52,24 @@
       "parentUuid": "518d3bac_e168a584",
       "revId": "7b8f8446c77a20b534b458edf69fe5acfe291482",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f295695_fbe1b086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63144
+      },
+      "writtenOn": "2023-09-12T16:19:59Z",
+      "side": 1,
+      "message": "Ah, OK. Doing a local Fuchsia build makes sense. You can tell how often I build Fuchsia (it\u0027s literally less than once a month and usually \"I dunno what to do maybe this will tell me something\").\n\nBuilding qemu.x64 worked, so I\u0027m going to call that a win and move along.",
+      "parentUuid": "e175ddf3_1fdd44ea",
+      "revId": "7b8f8446c77a20b534b458edf69fe5acfe291482",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ],
   "submitRequirementResults": [
