@@ -33,10 +33,6 @@ if (is_fuchsia) {
     package_name = "curl"
     deps = [ ":curl_bin" ]
   }
-
-  fuchsia_shell_package("curl") {
-    deps = [ ":curl_bin" ]
-  }
 }
 
 config("curl_config") {
