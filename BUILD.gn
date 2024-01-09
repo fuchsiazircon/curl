@@ -121,8 +121,6 @@ target(default_library_type, "libcurl") {
     "lib/curl_hmac.h",
     "lib/curl_krb5.h",
     "lib/curl_ldap.h",
-    "lib/curl_log.c",
-    "lib/curl_log.h",
     "lib/curl_md4.h",
     "lib/curl_md5.h",
     "lib/curl_memory.h",
@@ -150,6 +148,8 @@ target(default_library_type, "libcurl") {
     "lib/curl_sspi.h",
     "lib/curl_threads.c",
     "lib/curl_threads.h",
+    "lib/curl_trc.c",
+    "lib/curl_trc.h",
     "lib/curlx.h",
     "lib/dict.c",
     "lib/dict.h",
@@ -358,8 +358,6 @@ target(default_library_type, "libcurl") {
     "lib/vssh/wolfssh.c",
     "lib/vtls/bearssl.c",
     "lib/vtls/bearssl.h",
-    "lib/vtls/gskit.c",
-    "lib/vtls/gskit.h",
     "lib/vtls/gtls.c",
     "lib/vtls/gtls.h",
     "lib/vtls/hostcheck.c",
@@ -370,8 +368,6 @@ target(default_library_type, "libcurl") {
     "lib/vtls/mbedtls.h",
     "lib/vtls/mbedtls_threadlock.c",
     "lib/vtls/mbedtls_threadlock.h",
-    "lib/vtls/nss.c",
-    "lib/vtls/nssg.h",
     "lib/vtls/openssl.c",
     "lib/vtls/openssl.h",
     "lib/vtls/rustls.c",
@@ -427,6 +423,8 @@ config("suppress_warnings") {
 executable("curl_bin") {
   output_name = "curl"
   sources = [
+    "lib/base64.c",
+    "lib/curl_base64.h",
     "lib/curl_ctype.h",
     "lib/curl_setup.h",
     "lib/dynbuf.c",
@@ -519,6 +517,8 @@ executable("curl_bin") {
     "src/tool_writeout_json.h",
     "src/tool_xattr.c",
     "src/tool_xattr.h",
+    "src/var.c",
+    "src/var.h",
   ]
   deps = [
     ":copy_curl_config",
