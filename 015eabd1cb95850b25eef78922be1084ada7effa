@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844b19fe_f7b6f616",
+        "filename": "lib/curl_config.h.fuchsia",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 63004
+      },
+      "writtenOn": "2024-01-09T01:54:23Z",
+      "side": 1,
+      "message": "curl supports riscv, so I went ahead and added this, but I\u0027m not sure if the `OS` name below is accurate. Let me know if it should be different.",
+      "range": {
+        "startLine": 795,
+        "startChar": 15,
+        "endLine": 795,
+        "endChar": 22
+      },
+      "revId": "015eabd1cb95850b25eef78922be1084ada7effa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
