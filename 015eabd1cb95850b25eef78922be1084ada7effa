@@ -35,6 +35,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a345007_5a707b16",
+        "filename": "lib/curl_config.h.fuchsia",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 63004
+      },
+      "writtenOn": "2024-01-10T21:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e1a5f20_fc363ea6",
+      "revId": "015eabd1cb95850b25eef78922be1084ada7effa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "844b19fe_f7b6f616",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "I can\u0027t find any code that uses this #define. it looks fine, though",
       "parentUuid": "844b19fe_f7b6f616",
+      "range": {
+        "startLine": 795,
+        "startChar": 15,
+        "endLine": 795,
+        "endChar": 22
+      },
+      "revId": "015eabd1cb95850b25eef78922be1084ada7effa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8d3f44_906b4f95",
+        "filename": "lib/curl_config.h.fuchsia",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 63004
+      },
+      "writtenOn": "2024-01-10T21:03:17Z",
+      "side": 1,
+      "message": "It\u0027s used in a couple places in zircon https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/kernel/phys/include/phys/exception.h;l\u003d45?q\u003d__riscv%20-third_party\u0026ss\u003dfuchsia%2Ffuchsia for example. I also found official specification documentation for it here\nhttps://github.com/riscv-non-isa/riscv-toolchain-conventions#cc-preprocessor-definitions",
+      "parentUuid": "2ee3c396_368c4ab6",
       "range": {
         "startLine": 795,
         "startChar": 15,
