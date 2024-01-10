@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e1a5f20_fc363ea6",
+        "filename": "lib/curl_config.h.fuchsia",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2024-01-10T19:23:33Z",
+      "side": 1,
+      "message": "we don\u0027t have a (separate) raw monotonic clock on fuchsia so i think this should not be set",
+      "revId": "015eabd1cb95850b25eef78922be1084ada7effa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "844b19fe_f7b6f616",
         "filename": "lib/curl_config.h.fuchsia",
         "patchSetId": 1
@@ -31,6 +48,30 @@
       "writtenOn": "2024-01-09T01:54:23Z",
       "side": 1,
       "message": "curl supports riscv, so I went ahead and added this, but I\u0027m not sure if the `OS` name below is accurate. Let me know if it should be different.",
+      "range": {
+        "startLine": 795,
+        "startChar": 15,
+        "endLine": 795,
+        "endChar": 22
+      },
+      "revId": "015eabd1cb95850b25eef78922be1084ada7effa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee3c396_368c4ab6",
+        "filename": "lib/curl_config.h.fuchsia",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2024-01-10T19:23:33Z",
+      "side": 1,
+      "message": "I can\u0027t find any code that uses this #define. it looks fine, though",
+      "parentUuid": "844b19fe_f7b6f616",
       "range": {
         "startLine": 795,
         "startChar": 15,
