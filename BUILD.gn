@@ -477,6 +477,8 @@ executable("curl_bin") {
     "src/tool_helpers.h",
     "src/tool_hugehelp.c",
     "src/tool_hugehelp.h",
+    "src/tool_ipfs.c",
+    "src/tool_ipfs.h",
     "src/tool_libinfo.c",
     "src/tool_libinfo.h",
     "src/tool_listhelp.c",
