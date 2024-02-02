@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb35223b_c9ddda7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 63004
+      },
+      "writtenOn": "2024-02-02T00:45:01Z",
+      "side": 1,
+      "message": "For some reason the compilation errors I saw are showing up on the libcurl build for the host in tqr/804885. That file should get ifdef\u0027d to an effective no-op with the settings I\u0027ve supplied here. Locally I\u0027m not seeing any compilation errors with this configuration.",
+      "revId": "6719c9aea658cdb4bbc95894dc526065a582d9cd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
