@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ccaed19_d97d4441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 57245
+      },
+      "writtenOn": "2024-02-27T21:38:34Z",
+      "side": 1,
+      "message": "Sending this to you to resolve b/324990538; I\u0027m unfamiliar with Fuchsia dev practices, so let me know if anyone else needs to review/approve.  Thanks!",
+      "revId": "babe7bd000be61a11983e071d3c016323b1221dc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
