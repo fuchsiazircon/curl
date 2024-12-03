@@ -1,365 +1,575 @@
-curl and libcurl 8.6.0
+curl and libcurl 8.11.0
 
- Public curl releases:         254
- Command line options:         258
- curl_easy_setopt() options:   304
- Public functions in libcurl:  93
- Contributors:                 3078
+ Public curl releases:         262
+ Command line options:         266
+ curl_easy_setopt() options:   306
+ Public functions in libcurl:  94
+ Contributors:                 3267
 
 This release includes the following changes:
 
- o add CURLE_TOO_LARGE [48]
- o add CURLINFO_QUEUE_TIME_T [76]
- o add CURLOPT_SERVER_RESPONSE_TIMEOUT_MS: add [39]
- o asyn-thread: use GetAddrInfoExW on >= Windows 8 [55]
- o configure: make libpsl detection failure cause error [109]
- o docs/cmdline: change to .md for cmdline docs [77]
- o docs: introduce "curldown" for libcurl man page format [102]
- o runtests: support -gl. Like -g but for lldb. [47]
+ o curl: --create-dirs works for --dump-header as well [4]
+ o gtls: Add P12 format support [9]
+ o ipfs: add options to disable [8]
+ o TLS: TLSv1.3 earlydata support for curl [140]
+ o WebSockets: make support official (non-experimental) [106]
 
 This release includes the following bugfixes:
 
- o altsvc: free 'as' when returning error [23]
- o appveyor: replace PowerShell with bash + parallel autotools [54]
- o appveyor: switch to out-of-tree builds [29]
- o asyn-ares: with modern c-ares, use its default timeout [127]
- o build: delete unused `HAVE_{GSSHEIMDAL,GSSMIT,HEIMDAL}` [4]
- o build: delete/replace clang warning pragmas [111]
- o build: enable missing OpenSSF-recommended warnings, with fixes [11]
- o build: fix `-Wconversion`/`-Wsign-conversion` warnings [26]
- o build: fix Windows ADDRESS_FAMILY detection [35]
- o build: more `-Wformat` fixes [40]
- o build: remove redundant `CURL_PULL_*` settings [8]
- o cf-h1-proxy: no CURLOPT_USERAGENT in CONNECT with hyper [133]
- o cf-socket: show errno in tcpkeepalive error messages [120]
- o CI/distcheck: run full tests [31]
- o cmake: add option to disable building docs
- o cmake: fix generation for system name iOS [53]
- o cmake: fix typo [5]
- o cmake: freshen up docs/INSTALL.cmake [101]
- o cmake: prefill/cache `HAVE_STRUCT_SOCKADDR_STORAGE` [45]
- o cmake: rework options to enable curl and libcurl docs [161]
- o cmake: when USE_MANUAL=YES, build the curl.1 man page [113]
- o cmdline-opts/write-out.d: remove spurious double quotes
- o cmdline-opts: update availability for the *-ca-native options [66]
- o cmdline/gen: fix the sorting of the man page options [33]
- o configure: add libngtcp2_crypto_boringssl detection [155]
- o configure: fix no default int compile error in ipv6 detection [69]
- o configure: when enabling QUIC, check that TLS supports QUIC [87]
- o connect: remove margin from eyeballer alloc [79]
- o content_encoding: change return code to typedef'ed enum [94]
- o cookie.d: document use of empty string to enable cookie engine [106]
- o cookie: avoid fopen with empty file name [24]
- o curl.h: CURLOPT_DNS_SERVERS is only available with c-ares [131]
- o curl: show ipfs and ipns as supported "protocols" [15]
- o curl_easy_getinfo.3: remove the wrong time value count [116]
- o curl_multi_fdset.3: remove mention of null pointer support [134]
- o CURLINFO_REFERER.3: clarify that it is the *request* header [70]
- o CURLOPT_AUTOREFERER.3: mention CURLINFO_REFERER
- o CURLOPT_POSTFIELDS.3: fix incorrect C string escape in example [27]
- o CURLOPT_SSH_*_KEYFILE: clarify [57]
- o dist: add tests/errorcodes.pl to the tarball [6]
- o docs: clean up Protocols: for cmdline options [32]
- o docs: describe and highlight super cookies [80]
- o docs: do not start lines/sentences with So, But nor And [140]
- o docs: install curl.1 with cmake [166]
- o docs: mention env vars not used by schannel [124]
- o doh: remove unused local variable [34]
- o examples: add four new examples [99]
- o file+ftp: use stack buffers instead of data->state.buffer [138]
- o ftp: handle the PORT parsing without allocation [44]
- o ftp: use dynbuf to store entrypath [83]
- o ftp: use memdup0 to store the OS from a SYST 215 response [82]
- o ftpserver.pl: send 213 SIZE response without spurious newline
- o gen.pl: support ## for doing .IP in table-like lists [105]
- o gen: do italics/bold for a range of letters, not just single word [78]
- o GHA: add a job scanning for "bad words" in markdown [164]
- o GHA: bump ngtcp2, gnutls, mod_h2, quiche [158]
- o gnutls: fix build with --disable-verbose [3]
- o haproxy-clientip.d: document the arg [68]
- o headers: make sure the trailing newline is not stored [97]
- o headers: remove assert from Curl_headers_push [115]
- o hostip: return error immediately when Curl_ip2addr() fails [19]
- o hsts: remove assert for zero length domain [96]
- o http2: improved on_stream_close/data_done handling [49]
- o http3/quiche: fix result code on a stream reset [91]
- o http3: initial support for OpenSSL 3.2 QUIC stack [110]
- o http: adjust_pollset fix [85]
- o http: check for "Host:" case insensitively [154]
- o http: fix off-by-one error in request method length check [14]
- o http: only act on 101 responses when they are HTTP/1.1 [98]
- o http: remove comment reference to a removed solution [156]
- o http: use stack scratch buffer [150]
- o http_proxy: a blank CURLOPT_USERAGENT should not be used in CONNECT [90]
- o krb5: add prototype to silence clang warnings on mvsnprintf() [119]
- o lib: add debug log outputs for CURLE_BAD_FUNCTION_ARGUMENT [62]
- o lib: error out on multissl + http3 [13]
- o lib: fix variable undeclared error caused by `infof` changes [2]
- o lib: reduce use of strncpy [30]
- o lib: rename Curl_strndup to Curl_memdup0 to avoid misunderstanding [36]
- o lib: replace readwrite with write_resp [137]
- o lib: strndup/memdup instead of malloc, memcpy and null-terminate [42]
- o libssh2: use `libssh2_session_callback_set2()` with v1.11.1 [103]
- o libssh: improve the deprecation warning dismissal [20]
- o libssh: supress warnings without version check [18]
- o Makefile.am: fix the MSVC project generation [22]
- o Makefile.mk: drop Windows support [12]
- o mbedtls: fix `-Wnull-dereference` and `-Wredundant-decls` [117]
- o mbedtls: free the entropy when threaded [46]
- o mime: use memdup0 instead of malloc + memcpy [63]
- o mksymbolsmanpage.pl: provide references to where the symbol is used
- o mprintf: overhaul and bugfixes [52]
- o mqtt: use stack scratch buffer for recv+publish [148]
- o multi: remove total timer reset in file_do() while fetching file:// [89]
- o ngtcp2: put h3 at the front of alpn [58]
- o ntlm_wb: do not use data->state.buffer any longer [151]
- o openldap: fix an LDAP crash [75]
- o openldap: fix STARTTLS [67]
- o openssl: re-match LibreSSL deinit with init [17]
- o openssl: when verifystatus fails, remove session id from cache [100]
- o OS400: sync ILE/RPG binding [114]
- o pingpong: stop using the download buffer [159]
- o pop3: replace calloc + memcpy with memdup0 [60]
- o pytest: scorecard tracking CPU and RSS [157]
- o quiche: return CURLE_HTTP3 on send to invalid stream [65]
- o readwrite_data: loop less [21]
- o Revert "urldata: move async resolver state from easy handle to connectdata" [16]
- o rtsp: deal with borked server responses [129]
- o runtests: for mode="text" on <stdout>, fix newlines on both parts [64]
- o sasl: make login option string override http auth [142]
- o schannel: fix `-Warith-conversion` gcc 13 warning [28]
- o sectransp: do verify_cert without memdup for blobs [93]
- o sectransp_ make TLSCipherNameForNumber() available in non-verbose config [1]
- o sendf: fix compiler warning with CURL_DISABLE_HEADERS_API [38]
- o setopt: clear mimepost when formp is freed [92]
- o setopt: use memdup0 when cloning COPYPOSTFIELDS [107]
- o socks: fix generic output string to say SOCKS instead of SOCKS4 [144]
- o socks: use own buffer instead of data->state.buffer [143]
- o ssh: fix namespace of two local macros [51]
- o ssh: use stack scratch buffer for seeks [146]
- o strerror: repair get_winsock_error() [56]
- o system.h: sync mingw `CURL_TYPEOF_CURL_SOCKLEN_T` with other compilers [9]
- o system_win32: fix a function pointer assignment warning [71]
- o telnet: use dynbuf instad of malloc for escape buffer [108]
- o telnet: use stack scratch buffer for do [149]
- o tests/server: delete workaround for old-mingw [25]
- o tests: avoid int/size_t conversion size/sign warnings [163]
- o tests: respect $TMPDIR when creating unix domain sockets [50]
- o tool: make parser reject blank arguments if not supported [86]
- o tool: prepend output_dir in header callback [95]
- o tool_getparam: bsearch cmdline options [74]
- o tool_getparam: do not try to expand without an argument [59]
- o tool_getparam: stop supporting `@filename` style for --cookie [121]
- o tool_listhelp: regenerate after recent .d updates [61]
- o tool_operate: make --remove-on-error only remove "real" files [125]
- o tool_operate: stop setting the file comment on Amiga [128]
- o transfer: adjust_pollset improvements [81]
- o transfer: fix upload rate limiting, add test cases [37]
- o transfer: make the select_bits_paused condition check both directions [104]
- o transfer: remove warning: Value stored to 'blen' is never read [136]
- o url: don't set default CA paths for Secure Transport backend [126]
- o url: for disabled protocols, mention if found in redirect [7]
- o urlapi: remove assert [162]
- o verify-examples.pl: fail verification on unescaped backslash [72]
- o version: show only the libpsl version, not its dependencies [130]
- o vquic: extract TLS setup into own source [88]
- o vtls: fix missing multissl version info [73]
- o vtls: receive max buffer [139]
- o vtls: remove the Curl_cft_ssl_proxy object if CURL_DISABLE_PROXY [41]
- o websockets: check for negative payload lengths [123]
- o websockets: refactor decode chain [122]
- o windows: delete redundant headers [43]
- o windows: simplify detecting and using system headers [10]
- o wolfssl: load certificate *chain* for PEM client certs [84]
- o x509asn1: remove code for WANT_VERIFYHOST [132]
- o x509asn1: switch from malloc to dynbuf [112]
+ o alt-svc: honor data->state.httpwant [19]
+ o altsvc: avoid using local buffer and memcpy [124]
+ o asyn-ares: remove typecast, fix expire [113]
+ o autotools: add support for 'unity' builds, enable in CI [15]
+ o bearssl: avoid strpcy() when generating TLS version log message [120]
+ o bearssl: improved session handling, test exceptions [233]
+ o bufq: unwrite fix [121]
+ o build: add `ldap` to `libcurl.pc` `Requires:` [139]
+ o build: add pytest targets [71]
+ o build: clarify CA embed is for curl tool, mark default, improve summary [72]
+ o build: detect and use `_setmode()` with Cygwin/MSYS, also use on Windows [136]
+ o build: disable warning `-Wunreachable-code-break` [195]
+ o build: fix clang-cl builds, add CI job [254]
+ o build: fix cross-compile check for poll with bionic [70]
+ o build: fix possible `-Wformat-overflow` in lib557 [85]
+ o build: limit arc4random detection to no-SSL configs [43]
+ o build: show if CA bundle to embed was found [83]
+ o build: tidy up and improve versioned-symbols options [5]
+ o build: tidy up deprecation suppression, enable warnings for clang [12]
+ o certs: add missing `-CAcreateserial` option for LibreSSL [247]
+ o checksrc: add check for spaces around logical AND operators [220]
+ o checksrc: Added checks for colon operator in ternary expressions [77]
+ o checksrc: check for spaces around '?', '>' and '<' [46]
+ o ci: dump `curl_config.h` to log in all jobs [199]
+ o CI: run with standard mod_http2 [214]
+ o cmake, Makefile.mk: use -isystem for headers, silence BearSSL issues [37]
+ o cmake/FindCares: fix version detection for c-ares 1.34.1 [209]
+ o cmake/FindNGTCP2: use library path as hint for finding crypto module [40]
+ o cmake: add missed variable to comment
+ o cmake: add native `pkg-config` detection for mbedTLS, MSH3, Quiche, Rustls, wolfSSL [149]
+ o cmake: allow building tests in unity mode [31]
+ o cmake: apply `WIN32_LEAN_AND_MEAN` to all feature checks
+ o cmake: avoid setting `BUILD_TESTING` [179]
+ o cmake: clear package version after `pkg-config` detection [207]
+ o cmake: delete unused NEED_LBER_H, HAVE_LDAP_H [38]
+ o cmake: detect `HAVE_NETINET_IN6_H`, `HAVE_CLOSESOCKET_CAMEL`, `HAVE_PROTO_BSDSOCKET_H` [132]
+ o cmake: detect GNU GSS [127]
+ o cmake: disable default OpenSSL if BearSSL, GnuTLS or Rustls is enabled [44]
+ o cmake: do not propagate unused `HAVE_GSSAPI_GSSAPI_KRB5_H` to C [131]
+ o cmake: document `-D` and env build options [208]
+ o cmake: drop obsolete items from `TODO` and `INSTALL-CMAKE` [228]
+ o cmake: drop redundant assignments [49]
+ o cmake: drop redundant zlib var, rename function (internals) [50]
+ o cmake: expand CURL_USE_PKGCONFIG to non-cross MINGW [13]
+ o cmake: fix broken dependency chain for cmdline-opts, tidy-ups [11]
+ o cmake: fix compile warnings for clang-cl [218]
+ o cmake: fix missing spacing in log message [205]
+ o cmake: limit `CURL_STATIC_CRT` to MSVC [217]
+ o cmake: make `test-ci` target skip building dependencies [88]
+ o cmake: mark as advanced some internal Find* variables [212]
+ o cmake: readd `generate-curl.1` dependency for `src` just in case [86]
+ o cmake: rename LDAP dependency config variables to match Find modules [144]
+ o cmake: replace `check_include_file_concat()` for LDAP and GSS detection [143]
+ o cmake: replace `CURL_*_DIR` with `{PROJECT,CMAKE_CURRENT}_*_DIR` [211]
+ o cmake: require quictls (or fork) when using msh3 on non-Windows [14]
+ o cmake: separate target for examples, optimize CI, fix fallouts [16]
+ o cmake: set version for `project()` and add CPack support [123]
+ o cmake: stop adding dependency headers to global `CMAKE_REQUIRED_INCLUDES` [146]
+ o cmake: sync torture test parallelism with autotools [35]
+ o cmake: tidy up `CURL_DISABLE_FORM_API` initialization [225]
+ o cmake: tidy up and shorten symbol hiding initialization [213]
+ o cmake: tidy up line order
+ o cmake: tidy up picky warning initialization [215]
+ o cmake: tidy-ups and rebase fixups [191]
+ o cmake: tweaks around debug mode and hidden symbols [194]
+ o cmake: untangle feature detection interdependencies [198]
+ o cmake: use `list(APPEND)` on `CURL_INCLUDES` [223]
+ o cmake: use OpenSSL for LDAP detection only if available [102]
+ o cmake: use the `BSD` variable [210]
+ o config: rename the OS define to CURL_OS to reduce collision risk [256]
+ o configure: add GSS to `libcurl.pc` `Depends:` [126]
+ o configure: catch Apple in more target triplets [6]
+ o configure: drop duplicate feature checks for `poll()`, `if_nametoindex()` [135]
+ o configure: drop unused bare `socket.h` detection [133]
+ o configure: improve help string for some options [78]
+ o conncache: find bundle again in case it is removed [129]
+ o conncache: more efficient implementation of cpool_remove_bundle [176]
+ o cookie: overhaul and cleanup [142]
+ o curl-rustls.m4: set linker flags to allow rustls build on macos [186]
+ o curl.h: remove the struct pointer for CURL/CURLSH/CURLM typedefs [174]
+ o curl: add build options for safe/no CA bundle search (Windows) [26]
+ o curl: detect ECH support dynamically, not at build time [230]
+ o curl_addrinfo: support operating systems with only getaddrinfo(3) [239]
+ o curl_multi_perform.md: fix typo [224]
+ o curl_trc: fix build with verbose messages disabled [79]
+ o curl_url_set.md: document HOST handling when URL is parsed [2]
+ o curl_ws_recv.md: the 'meta' pointer is only returned on success [221]
+ o curl_ws_recv: return recv 0 and point meta to NULL on all errors [222]
+ o CURLMOPT_PIPELINING.md: clarify that CURLPIPE_NOTHING is not default [54]
+ o CURLOPT_APPEND.md: goes for SFTP as well [128]
+ o CURLOPT_HEADERFUNCTION.md: do not modify the passed in buffer [107]
+ o DISABLED: disable test 1060 with hyper [154]
+ o DISTROS: avoid use of "very"
+ o Dockerfile: update Docker digest to d830561 [226]
+ o docs/cmdline-opts: GnuTLS supports PKCS#11 URI in --cert option [101]
+ o docs: clarify FTP over HTTP proxy functionality somewhat [203]
+ o docs: fix a typo in some cipher options
+ o ech: spelling, whitespace, say `--ech` default config [137]
+ o ftp: fix 0-length last write on upload from stdin [76]
+ o ftp: move listen handling to socket filter [183]
+ o GHA: optimize test prereq steps [188]
+ o gnutls: use session cache for QUIC [196]
+ o hsts: avoid the local buffer and memcpy on lookup [125]
+ o hsts: improve subdomain handling [158]
+ o hsts: support "implied LWS" properly around max-age [229]
+ o http2: auto reset stream on server eos [147]
+ o http_aws_sigv4: avoid local buffer and strcpy [92]
+ o INSTALL-CMAKE.md: mention focus on shared libraries [73]
+ o INSTALL-CMAKE: fix punctuation and a typo
+ o INSTALL.md: fix a typo that slipped in to RISC OS
+ o json.md: cli-option `--json` is an alias of `--data-binary` [89]
+ o lib, src, tests: added space around ternary expressions [56]
+ o lib/cw-out: initialize 'flush_all' directly [62]
+ o lib/src: white space edits to comply better with code style [47]
+ o lib: avoid assigning 'result' temporarily [97]
+ o lib: fix disabled-verbose-strings + enable-debug build warnings
+ o lib: fix unity builds with BearSSL, MSH3, Quiche, OmniOS [32]
+ o lib: move curl_path.[ch] into vssh/ [182]
+ o lib: msnprintf tidy-ups [245]
+ o lib: remove Curl_ prefix from static functions [202]
+ o lib: remove function pointer typecasts for hmac/sha256/md5 [175]
+ o lib: use bool/TRUE/FALSE properly [48]
+ o libcurl/opts: improve phrasing for connection cap related options [145]
+ o libssh.c: handle EGAINS during proto-connect correctly [23]
+ o libssh2: delete duplicate `break` [190]
+ o libssh2: put the readdir buffers into struct [170]
+ o libssh2: use the Curl_* memory functions to avoid memdebug [22]
+ o libssh2: use the filename buffer when getting the homedir [169]
+ o libtests: generate the lib1521 atomically [148]
+ o mbedTLS: fix handling of TLSv1.3 sessions [184]
+ o mbedtls: handle session as blobs [234]
+ o mbedtls: remove failf() use from mbedtls_random [255]
+ o mk-lib1521: fix the long return code check [204]
+ o mprintf: do not ignore length modifiers of `%o`, `%x`, `%X` [164]
+ o mprintf: treat `%o` as unsigned, add tests for `%o`, `%x`, `%X` [162]
+ o mqtt: fix mqtt.md wording and add clearer explanation [172]
+ o multi.c: make stronger check for paused transfer before asserting [24]
+ o multi.c: warn/assert on stall only without timer [80]
+ o multi: avoid reading whole struct pointer from pointer [10]
+ o multi: convert Curl_follow to static multi_follow [141]
+ o multi: make curl_multi_cleanup invalidate magic latter [159]
+ o multi: make multi_handle_timeout use the connect timeout [98]
+ o multi: split multi_runsingle into sub functions [200]
+ o negotiate: conditional check around GSS & SSL specific code [1]
+ o netrc: cache the netrc file in memory [138]
+ o ngtcp2: do not loop on recv [251]
+ o ngtcp2: set max window size to 10x of initial (128KB) [232]
+ o openssl quic: populate x509 store before handshake [117]
+ o openssl: convert a memcpy to dynbuf use [57]
+ o openssl: extend the OpenSSL error messages [238]
+ o openssl: improve retries on shutdown [151]
+ o openssl: remove two strcpy() calls [64]
+ o OS400: don't delete source files when building with debug [235]
+ o packages/OS400/curlmain: remove the strncpy calls [155]
+ o processhelp.pm: improve taskkill calls (Windows) [52]
+ o pytest: fix run against multissl curl [236]
+ o pytest: improve pytest_07_42a reliability [118]
+ o pytest: include `buildinfo.txt` in the output [189]
+ o pytest: include curl version string and python platform in log [242]
+ o pytest: show curl features and protocols [150]
+ o quic: use send/recvmmsg when available [93]
+ o quic: use the session cache with wolfSSL as well [231]
+ o request: on shutdown send, proceed normally on timeout [18]
+ o runtests.md: suggest a value for -j for torture tests
+ o runtests: add comment for handle64 pathsep requirement
+ o runtests: drop unused code for old/classic-mingw support [87]
+ o runtests: pass single backslashes with Windows Perl [243]
+ o runtests: use deterministic sort for `TESTINFO` lines [201]
+ o schannel: fix TLS cert verification by IP SAN [253]
+ o schannel: ignore error on recv beyond close notify [167]
+ o schannel: reclassify extra-verbose schannel_recv messages [153]
+ o select: use poll() if existing, avoid poll() with no sockets [75]
+ o sendf: add condition to max-filesize check [3]
+ o server/mqttd: fix two memory leaks [178]
+ o setopt: avoid superfluous length checks before strcmp() [105]
+ o setopt: return error for bad input to CURLOPT_RTSP_REQUEST [240]
+ o setopt_cptr: make overflow check only done when needed [241]
+ o singleuse: make `git grep` faster, add Apple `nm` support [109]
+ o smb: do not redefine `getpid` on Windows [187]
+ o smb: replace use of strcpy() with snprintf() [122]
+ o socks_gssapi: switch to dynbuf from buffer with strcpy [42]
+ o source: avoid use of 'very' in comments
+ o src/lib: remove redundant ternary operators [244]
+ o src: guard for double declaration of `curl_ca_embed` in unity builds [166]
+ o sws: fix unused static function with `TCP_NODELAY` undefined [134]
+ o telnet: avoid two strcpy() by pointing to the strings instead [99]
+ o test1035: convert host name back to utf8 as should be [63]
+ o test1515: add tracing and more debug info [119]
+ o test1540: add debug logging [58]
+ o test190: replace %FTPTIME2 with a fixed value [34]
+ o test1915: add tracing and connect timeout [114]
+ o test1915: remove wrong comment
+ o test2502: add libtest debug tracing [60]
+ o test504: fix handling on pending connect [59]
+ o testrun: explicitly set proper IP address for stunnel listen/connect [61]
+ o tests/http: fix ubuntu GnuTLS CI failures [161]
+ o tests/scorecard: allow remote server test [171]
+ o tests/server/util.c: remove use of strncpy [156]
+ o tests/valgrind.pm: fix warnings with no valgrind report to show [25]
+ o tests/valgrind.supp: remove a travis suppression, add a Debian [116]
+ o tests: add and use `%PERL` variable to refer to the Perl binary [82]
+ o tests: add codeset-utf8 as a feature [66]
+ o tests: add file: tests with existing files [45]
+ o tests: allow pytests to run in out-of-tree builds [192]
+ o tests: capture stdin to get the vsftpd version number [165]
+ o tests: change Python code style to pass ruff checks
+ o tests: check http/2 and http/3 server responsiveness [28]
+ o tests: delete duplicate macro check [53]
+ o tests: enable additional ruff Python lint options
+ o tests: fix `%POSIX_PWD` on native Windows Perl [111]
+ o tests: fix callback signatures to please UndefinedBehaviorSanitizer [173]
+ o tests: Fix FILEFORMAT <file name=""> directive [206]
+ o tests: fix keyword for test1411
+ o tests: fix shell quoting on native Windows Perl [110]
+ o tests: fix some Python typing issues
+ o tests: fixup `checkcmd` `PATH` on non-unixy platforms [108]
+ o tests: improve mqtt server handling [27]
+ o tests: introduce %CLIENT6IP-NB [67]
+ o tests: let openssl generate random cert serials [91]
+ o tests: libtests and unit tests need explicit #include memdebug [7]
+ o tests: make precheck for HTTP on 127.0.0.1 into a feature [68]
+ o tests: Only log warnings or worse by default in smbserver [33]
+ o tests: postcheck is now in verify [69]
+ o tests: remove all valgrind disable instructions [21]
+ o tests: remove debug requirement on 38 tests [100]
+ o tests: remove the %FTPTIME3 variable [41]
+ o tests: replace `%PWD` with `%FILE_PWD` for `file://` [84]
+ o tests: replace `%PWD` with `%SSH_PWD` in SCP/SFTP tests [112]
+ o tests: replace hard-coded `/dev/null` with variable [81]
+ o tests: simplify `pathhelp.pm`, avoid using external tools [95]
+ o tests: speed up builds with single-binary test bundles [29]
+ o tests: testrunner fairness [39]
+ o tests: testrunner reliability improvements [55]
+ o tests: use '-4' where needed [17]
+ o tests: use a set for several of the curl_props [249]
+ o tftp: avoid two memcpy/strcpy [94]
+ o tidy-up: rename CURL_WINDOWS_APP to CURL_WINDOWS_UWP [36]
+ o tls: avoid abusing CURLE_SSL_ENGINE_INITFAILED [246]
+ o tool: support --show-headers AND --remote-header-name [103]
+ o tool_doswin: simplify; remove unused options and strncpy calls [65]
+ o tool_getparam: drop unused time() call [177]
+ o tool_getparam: replace two uses of strncpy(), ban strncpy [157]
+ o tool_operate: make --skip-existing work for --parallel [180]
+ o tool_operate: reuse the schannel backend check [130]
+ o tool_xattr: create the user.creator xattr attribute [197]
+ o unit1307: tidy up Apple OS detection [252]
+ o unit1660: fix unreachable code warning in no-SSL builds [30]
+ o url: connection reuse on h3 connections [20]
+ o url: use same credentials on redirect [181]
+ o urlapi: drop unused header [51]
+ o urlapi: normalize the IPv6 address [115]
+ o version: minor cleanups [152]
+ o version: say quictls in MSH3 builds [219]
+ o vquic: fix compiler warning with gcc + MUSL [168]
+ o vquic: recv_mmsg, use fewer, but larger buffers [250]
+ o vtls: convert Curl_pin_peer_pubkey to use dynbuf [74]
+ o vtls: convert pubkey_pem_to_der to use dynbuf [90]
+ o warnless: remove curlx_sktosi and curlx_sitosk [104]
+ o winbuild/README: consolidate command prompt section [193]
+ o winbuild/README: document how to clean a build [163]
+ o winbuild: add initial wolfSSL support [227]
+ o winbuild: drop `gen_resp_file.bat` [248]
+ o wolfssl: convert malloc + memcpys to dynbuf for cipher string [96]
+ o wolfSSL: fix handling of TLSv1.3 sessions [185]
+ o wolfssl: no more use of the OpenSSL API [216]
+ o wolfssl: use old version API without openssl extra [160]
 
 This release includes the following known bugs:
 
- o see docs/KNOWN_BUGS (https://curl.se/docs/knownbugs.html)
+ See docs/KNOWN_BUGS (https://curl.se/docs/knownbugs.html)
+
+For all changes ever done in curl:
+
+ See https://curl.se/changes.html
 
 Planned upcoming removals include:
 
- o support for space-separated NOPROXY patterns
+ o Hyper support
+ o TLS libraries not supporting TLS 1.3
 
  See https://curl.se/dev/deprecate.html for details
 
 This release would not have looked like this without help, code, reports and
 advice from friends like these:
 
-  Andy Alt, annalee, Baruch Siach, Ben, Boris Verkhovskiy, Brad Harder,
-  bubbleguuum on github, Cajus Pollmeier, calvin2021y on github, Chara White,
-  Chris Sauer, Dan Fandrich, Daniel Gustafsson, Daniel Stenberg,
-  dependabot[bot], Dmitry Karpov, Gabe, Geeknik Labs, Gisle Vanem,
-  Graham Campbell, Hans-Christian Egtvedt, Harry Sintonen, Haydar Alaidrus,
-  hgdagon on github, Hiroki Kurosawa, iAroc on github, ivanfywang,
-  janko-js on github, Jay Wu, Jess Lowe, Karthikdasari0423 on github,
-  Lealem Amedie, Lin Sun, Marcel Raad, Mark Huang, Mark Sinkovics,
-  Mauricio Scheffer, Michał Antoniak, Mike Hommey, Mohammadreza Hendiani,
-  Ozan Cansel, Patrick Monnerat, Pavel Pavlov, promptfuzz_ on hackerone,
-  Ray Satiro, RevaliQaQ on github, Richard Levitte, Scarlett McAllister,
-  Sergey Bronnikov, Sergey Markelov, sfan5 on github, Stefan Eissing,
-  Tatsuhiko Miyagawa, Tatsuhiro Tsujikawa, Theo, Thomas Ferguson,
-  Viktor Szakats, Xi Ruoyao, Yadhu Krishna M, Yedaya Katsman, Yifei Kong,
-  YX Hao, zengwei, zengwei2000, ウさん
-  (65 contributors)
+  ad-chaos on github, Aki Sakurai, Baruch Siach, Chris Stubbs, Colton Willey,
+  Dan Fandrich, Daniel Stenberg, Denis Goleshchikhin, Deniz Sökmen,
+  dependabot[bot], Dylam De La Torre, edmcln, elvinasp on github,
+  Emanuel Komínek, Gabriel Marin, Ian Spence, Jeroen Ooms, jkamp-aws on github,
+  John Haugabook, Jonas 'Sortie' Termansen, Jon Rumsey, Kai Pastor, Kazuho Oku,
+  koujaz on github, lomberd2 on github, MacKenzie, Marwan Yassini, Max Dymond,
+  Michael Kaufmann, Montg0mery on github, Moritz Knüsel, Nemos2024 on github,
+  newfunction, Nicolas George, Pavel Kropachev, Pierre-Etienne Meunier,
+  ralfjunker on github, Rasmus Melchior Jacobsen, Ray Satiro, renovate[bot],
+  Robert Maynard, Sebastian Walz, Sinkevich Artem, Stefan Eissing, Tal Regev,
+  Tatsuhiro Tsujikawa, Tobias Bora, Tobias Wendorff, Venkat Krishna R,
+  Viktor Szakats, Vollstrecker on github, vvb2060 on github,
+  wxiaoguang on github, Yedaya Katsman, zjyhjqs
+  (55 contributors)
 
 References to bug reports and discussions on issues:
 
- [1] = https://curl.se/bug/?i=12474
- [2] = https://curl.se/bug/?i=12470
- [3] = https://curl.se/bug/?i=12505
- [4] = https://curl.se/bug/?i=12506
- [5] = https://curl.se/bug/?i=12464
- [6] = https://curl.se/bug/?i=12462
- [7] = https://curl.se/bug/?i=12466
- [8] = https://curl.se/bug/?i=12502
- [9] = https://curl.se/bug/?i=12501
- [10] = https://curl.se/bug/?i=12495
- [11] = https://curl.se/bug/?i=12489
- [12] = https://curl.se/bug/?i=12224
- [13] = https://curl.se/bug/?i=12807
- [14] = https://curl.se/bug/?i=12534
- [15] = https://curl.se/mail/archive-2023-12/0026.html
- [16] = https://curl.se/bug/?i=12524
- [17] = https://curl.se/bug/?i=12525
- [18] = https://curl.se/bug/?i=12523
- [19] = https://curl.se/bug/?i=12522
- [20] = https://curl.se/bug/?i=12519
- [21] = https://curl.se/bug/?i=12504
- [22] = https://curl.se/bug/?i=12564
- [23] = https://curl.se/bug/?i=12570
- [24] = https://curl.se/bug/?i=12514
- [25] = https://curl.se/bug/?i=12510
- [26] = https://curl.se/bug/?i=12557
- [27] = https://curl.se/bug/?i=12588
- [28] = https://curl.se/bug/?i=12616
- [29] = https://curl.se/bug/?i=12550
- [30] = https://curl.se/bug/?i=12499
- [31] = https://curl.se/bug/?i=12503
- [32] = https://curl.se/bug/?i=12496
- [33] = https://curl.se/mail/archive-2023-12/0014.html
- [34] = https://curl.se/bug/?i=12491
- [35] = https://curl.se/bug/?i=12441
- [36] = https://curl.se/bug/?i=12490
- [37] = https://curl.se/bug/?i=12559
- [38] = https://curl.se/bug/?i=12485
- [39] = https://curl.se/bug/?i=12369
- [40] = https://curl.se/bug/?i=12540
- [41] = https://curl.se/bug/?i=12459
- [42] = https://curl.se/bug/?i=12453
- [43] = https://curl.se/bug/?i=12539
- [44] = https://curl.se/bug/?i=12456
- [45] = https://curl.se/bug/?i=12537
- [46] = https://curl.se/bug/?i=12584
- [47] = https://curl.se/bug/?i=12547
- [48] = https://curl.se/bug/?i=12269
- [49] = https://curl.se/bug/?i=10936
- [50] = https://curl.se/bug/?i=12545
- [51] = https://curl.se/bug/?i=12544
- [52] = https://curl.se/bug/?i=12561
- [53] = https://curl.se/bug/?i=12515
- [54] = https://curl.se/bug/?i=12560
- [55] = https://curl.se/bug/?i=12481
- [56] = https://curl.se/bug/?i=12578
- [57] = https://curl.se/bug/?i=12554
- [58] = https://curl.se/bug/?i=12576
- [59] = https://curl.se/bug/?i=12565
- [60] = https://curl.se/bug/?i=12650
- [61] = https://curl.se/bug/?i=12612
- [62] = https://curl.se/bug/?i=12658
- [63] = https://curl.se/bug/?i=12649
- [64] = https://curl.se/bug/?i=12612
- [65] = https://curl.se/bug/?i=12590
- [66] = https://curl.se/bug/?i=12613
- [67] = https://curl.se/bug/?i=12610
- [68] = https://curl.se/bug/?i=12611
- [69] = https://curl.se/bug/?i=12607
- [70] = https://curl.se/bug/?i=12605
- [71] = https://curl.se/bug/?i=12581
- [72] = https://curl.se/bug/?i=12589
- [73] = https://curl.se/bug/?i=12599
- [74] = https://curl.se/bug/?i=12631
- [75] = https://curl.se/bug/?i=12593
- [76] = https://curl.se/bug/?i=12368
- [77] = https://curl.se/bug/?i=12751
- [78] = https://curl.se/bug/?i=12689
- [79] = https://curl.se/bug/?i=12647
- [80] = https://curl.se/bug/?i=12687
- [81] = https://curl.se/bug/?i=12640
- [82] = https://curl.se/bug/?i=12639
- [83] = https://curl.se/bug/?i=12638
- [84] = https://curl.se/bug/?i=12634
- [85] = https://curl.se/bug/?i=12632
- [86] = https://curl.se/bug/?i=12620
- [87] = https://curl.se/bug/?i=12683
- [88] = https://curl.se/bug/?i=12678
- [89] = https://curl.se/bug/?i=12682
- [90] = https://curl.se/bug/?i=12680
- [91] = https://curl.se/bug/?i=12629
- [92] = https://curl.se/bug/?i=12608
- [93] = https://curl.se/bug/?i=12679
- [94] = https://curl.se/bug/?i=12618
- [95] = https://curl.se/bug/?i=12614
- [96] = https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=65661
- [97] = https://curl.se/mail/lib-2024-01/0019.html
- [98] = https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=66184
- [99] = https://curl.se/bug/?i=12671
- [100] = https://curl.se/bug/?i=12760
- [101] = https://curl.se/bug/?i=12772
- [102] = https://curl.se/bug/?i=12730
- [103] = https://curl.se/bug/?i=12754
- [104] = https://curl.se/mail/lib-2024-01/0049.html
- [105] = https://curl.se/bug/?i=12667
- [106] = https://curl.se/bug/?i=12643
- [107] = https://curl.se/bug/?i=12651
- [108] = https://curl.se/bug/?i=12652
- [109] = https://curl.se/bug/?i=12661
- [110] = https://curl.se/bug/?i=12734
- [111] = https://curl.se/bug/?i=12812
- [112] = https://curl.se/bug/?i=12808
- [113] = https://curl.se/bug/?i=12742
- [114] = https://curl.se/bug/?i=12815
- [115] = https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=65839
- [116] = https://curl.se/bug/?i=12727
- [117] = https://curl.se/bug/?i=12720
- [119] = https://curl.se/bug/?i=12803
- [120] = https://curl.se/bug/?i=12726
- [121] = https://curl.se/bug/?i=12645
- [122] = https://curl.se/bug/?i=12713
- [123] = https://curl.se/bug/?i=12707
- [124] = https://curl.se/bug/?i=12711
- [125] = https://curl.se/bug/?i=12710
- [126] = https://curl.se/bug/?i=12704
- [127] = https://curl.se/bug/?i=12703
- [128] = https://curl.se/bug/?i=12709
- [129] = https://curl.se/bug/?i=12701
- [130] = https://curl.se/bug/?i=12700
- [131] = https://curl.se/bug/?i=12695
- [132] = https://curl.se/bug/?i=12804
- [133] = https://curl.se/bug/?i=12697
- [134] = https://curl.se/bug/?i=12691
- [136] = https://curl.se/bug/?i=12693
- [137] = https://curl.se/bug/?i=12480
- [138] = https://curl.se/bug/?i=12789
- [139] = https://curl.se/bug/?i=12801
- [140] = https://curl.se/bug/?i=12802
- [142] = https://curl.se/bug/?i=10259
- [143] = https://curl.se/bug/?i=12788
- [144] = https://curl.se/bug/?i=12797
- [146] = https://curl.se/bug/?i=12794
- [148] = https://curl.se/bug/?i=12792
- [149] = https://curl.se/bug/?i=12793
- [150] = https://curl.se/bug/?i=12791
- [151] = https://curl.se/bug/?i=12787
- [154] = https://curl.se/bug/?i=12784
- [155] = https://curl.se/bug/?i=12724
- [156] = https://curl.se/bug/?i=12785
- [157] = https://curl.se/bug/?i=12765
- [158] = https://curl.se/bug/?i=12778
- [159] = https://curl.se/bug/?i=12757
- [161] = https://curl.se/bug/?i=12773
- [162] = https://curl.se/bug/?i=12775
- [163] = https://curl.se/bug/?i=12768
- [164] = https://curl.se/bug/?i=12764
- [166] = https://curl.se/bug/?i=12759
+ [1] = https://curl.se/bug/?i=14938
+ [2] = https://curl.se/bug/?i=14942
+ [3] = https://curl.se/bug/?i=14958
+ [4] = https://curl.se/bug/?i=14941
+ [5] = https://curl.se/bug/?i=14818
+ [6] = https://curl.se/bug/?i=14728
+ [7] = https://curl.se/bug/?i=15007
+ [8] = https://curl.se/bug/?i=14824
+ [9] = https://curl.se/bug/?i=14991
+ [10] = https://curl.se/bug/?i=15063
+ [11] = https://curl.se/bug/?i=14883
+ [12] = https://curl.se/bug/?i=14789
+ [13] = https://curl.se/bug/?i=14658
+ [14] = https://curl.se/bug/?i=15003
+ [15] = https://curl.se/bug/?i=14815
+ [16] = https://curl.se/bug/?i=14906
+ [17] = https://curl.se/bug/?i=15060
+ [18] = https://curl.se/bug/?i=14843
+ [19] = https://curl.se/bug/?i=14966
+ [20] = https://curl.se/bug/?i=14890
+ [21] = https://curl.se/bug/?i=14983
+ [22] = https://curl.se/bug/?i=14984
+ [23] = https://curl.se/bug/?i=14982
+ [24] = https://curl.se/bug/?i=14981
+ [25] = https://curl.se/bug/?i=14977
+ [26] = https://curl.se/bug/?i=14582
+ [27] = https://curl.se/bug/?i=15059
+ [28] = https://curl.se/bug/?i=15058
+ [29] = https://curl.se/bug/?i=14772
+ [30] = https://curl.se/bug/?i=14971
+ [31] = https://curl.se/bug/?i=14765
+ [32] = https://curl.se/bug/?i=14932
+ [33] = https://curl.se/bug/?i=14950
+ [34] = https://curl.se/bug/?i=15056
+ [35] = https://curl.se/bug/?i=14969
+ [36] = https://curl.se/bug/?i=14881
+ [37] = https://curl.se/bug/?i=14763
+ [38] = https://curl.se/bug/?i=14690
+ [39] = https://curl.se/bug/?i=14967
+ [40] = https://github.com/curl/curl-for-win/blob/8b8909e1206de1dcca356a8dd33eb1e4ffeea7fd/curl.sh#L289
+ [41] = https://curl.se/bug/?i=15064
+ [42] = https://curl.se/bug/?i=15057
+ [43] = https://curl.se/bug/?i=14909
+ [44] = https://curl.se/bug/?i=14828
+ [45] = https://curl.se/bug/?i=15045
+ [46] = https://curl.se/bug/?i=14921
+ [47] = https://curl.se/bug/?i=14921
+ [48] = https://curl.se/bug/?i=15123
+ [49] = https://curl.se/bug/?i=14924
+ [50] = https://curl.se/bug/?i=14918
+ [51] = https://curl.se/bug/?i=14867
+ [52] = https://curl.se/bug/?i=14959
+ [53] = https://curl.se/bug/?i=14963
+ [54] = https://curl.se/bug/?i=14961
+ [55] = https://curl.se/bug/?i=14960
+ [56] = https://curl.se/bug/?i=14912
+ [57] = https://curl.se/bug/?i=15049
+ [58] = https://curl.se/bug/?i=15055
+ [59] = https://curl.se/bug/?i=15054
+ [60] = https://curl.se/bug/?i=15053
+ [61] = https://curl.se/bug/?i=15051
+ [62] = https://curl.se/bug/?i=15044
+ [63] = https://curl.se/bug/?i=15050
+ [64] = https://curl.se/bug/?i=15052
+ [65] = https://curl.se/bug/?i=15047
+ [66] = https://curl.se/bug/?i=15039
+ [67] = https://curl.se/bug/?i=15039
+ [68] = https://curl.se/bug/?i=15039
+ [69] = https://curl.se/bug/?i=15046
+ [70] = https://curl.se/bug/?i=15013
+ [71] = https://curl.se/bug/?i=15034
+ [72] = https://curl.se/bug/?i=15035
+ [73] = https://curl.se/bug/?i=14845
+ [74] = https://curl.se/bug/?i=15126
+ [75] = https://curl.se/bug/?i=15096
+ [76] = https://curl.se/bug/?i=15101
+ [77] = https://curl.se/bug/?i=14990
+ [78] = https://curl.se/bug/?i=15033
+ [79] = https://curl.se/bug/?i=15026
+ [80] = https://curl.se/bug/?i=15028
+ [81] = https://curl.se/bug/?i=15098
+ [82] = https://curl.se/bug/?i=15097
+ [83] = https://curl.se/bug/?i=15027
+ [84] = https://curl.se/bug/?i=15090
+ [85] = https://curl.se/bug/?i=15012
+ [86] = https://curl.se/bug/?i=15088
+ [87] = https://curl.se/bug/?i=15087
+ [88] = https://curl.se/bug/?i=15001
+ [89] = https://curl.se/bug/?i=15197
+ [90] = https://curl.se/bug/?i=15126
+ [91] = https://curl.se/bug/?i=15129
+ [92] = https://curl.se/bug/?i=15200
+ [93] = https://curl.se/bug/?i=14880
+ [94] = https://curl.se/bug/?i=15199
+ [95] = https://curl.se/bug/?i=15111
+ [96] = https://curl.se/bug/?i=15124
+ [97] = https://curl.se/bug/?i=15122
+ [98] = https://curl.se/bug/?i=15100
+ [99] = https://curl.se/bug/?i=15198
+ [100] = https://curl.se/bug/?i=15114
+ [101] = https://curl.se/bug/?i=15075
+ [102] = https://curl.se/bug/?i=15077
+ [103] = https://curl.se/bug/?i=15110
+ [104] = https://curl.se/bug/?i=15153
+ [105] = https://curl.se/bug/?i=15192
+ [106] = https://curl.se/bug/?i=14936
+ [107] = https://curl.se/bug/?i=15148
+ [108] = https://curl.se/bug/?i=15106
+ [109] = https://curl.se/bug/?i=15070
+ [110] = https://curl.se/bug/?i=15105
+ [111] = https://curl.se/bug/?i=15104
+ [112] = https://curl.se/bug/?i=15103
+ [113] = https://curl.se/bug/?i=15145
+ [114] = https://curl.se/bug/?i=15107
+ [115] = https://curl.se/bug/?i=15143
+ [116] = https://curl.se/bug/?i=15142
+ [117] = https://curl.se/bug/?i=15137
+ [118] = https://curl.se/bug/?i=15138
+ [119] = https://curl.se/bug/?i=15140
+ [120] = https://curl.se/bug/?i=15194
+ [121] = https://curl.se/bug/?i=15136
+ [122] = https://curl.se/bug/?i=15196
+ [123] = https://curl.se/bug/?i=15281
+ [124] = https://curl.se/bug/?i=15191
+ [125] = https://curl.se/bug/?i=15190
+ [126] = https://curl.se/bug/?i=15177
+ [127] = https://curl.se/bug/?i=15176
+ [128] = https://curl.se/bug/?i=15181
+ [129] = https://curl.se/bug/?i=15185
+ [130] = https://curl.se/bug/?i=15323
+ [131] = https://curl.se/bug/?i=15174
+ [132] = https://curl.se/bug/?i=15172
+ [133] = https://curl.se/bug/?i=15173
+ [134] = https://curl.se/bug/?i=15171
+ [135] = https://curl.se/bug/?i=15170
+ [136] = https://curl.se/bug/?i=15169
+ [137] = https://curl.se/bug/?i=15167
+ [138] = https://curl.se/bug/?i=15248
+ [139] = https://curl.se/bug/?i=15163
+ [140] = https://curl.se/bug/?i=15211
+ [141] = https://curl.se/bug/?i=15260
+ [142] = https://curl.se/bug/?i=15247
+ [143] = https://curl.se/bug/?i=15157
+ [144] = https://curl.se/bug/?i=15255
+ [145] = https://curl.se/bug/?i=15324
+ [146] = https://curl.se/bug/?i=15252
+ [147] = https://curl.se/bug/?i=15316
+ [148] = https://curl.se/bug/?i=15258
+ [149] = https://curl.se/bug/?i=15193
+ [150] = https://curl.se/bug/?i=15452
+ [151] = https://curl.se/bug/?i=15321
+ [152] = https://curl.se/bug/?i=15393
+ [153] = https://curl.se/bug/?i=14826
+ [154] = https://curl.se/bug/?i=15319
+ [155] = https://curl.se/bug/?i=15214
+ [156] = https://curl.se/bug/?i=15213
+ [157] = https://curl.se/bug/?i=15212
+ [158] = https://curl.se/bug/?i=15210
+ [159] = https://curl.se/bug/?i=15201
+ [160] = https://curl.se/bug/?i=15205
+ [161] = https://curl.se/bug/?i=15310
+ [162] = https://curl.se/bug/?i=15348
+ [163] = https://curl.se/bug/?i=15291
+ [164] = https://curl.se/bug/?i=15348
+ [165] = https://curl.se/bug/?i=15278
+ [166] = https://curl.se/bug/?i=15307
+ [167] = https://curl.se/bug/?i=15381
+ [168] = https://curl.se/bug/?i=15303
+ [169] = https://curl.se/bug/?i=15285
+ [170] = https://curl.se/bug/?i=15285
+ [171] = https://curl.se/bug/?i=15415
+ [172] = https://curl.se/bug/?i=15451
+ [173] = https://curl.se/bug/?i=15289
+ [174] = https://curl.se/bug/?i=15289
+ [175] = https://curl.se/bug/?i=15289
+ [176] = https://curl.se/bug/?i=15292
+ [177] = https://curl.se/bug/?i=15420
+ [178] = https://curl.se/bug/?i=15290
+ [179] = https://curl.se/bug/?i=15351
+ [180] = https://curl.se/bug/?i=15261
+ [181] = https://curl.se/bug/?i=15262
+ [182] = https://curl.se/bug/?i=15284
+ [183] = https://curl.se/bug/?i=14798
+ [184] = https://curl.se/bug/?i=15245
+ [185] = https://curl.se/bug/?i=15243
+ [186] = https://curl.se/bug/?i=15175
+ [187] = https://curl.se/bug/?i=15263
+ [188] = https://curl.se/bug/?i=15275
+ [189] = https://curl.se/bug/?i=15279
+ [190] = https://curl.se/bug/?i=15384
+ [191] = https://curl.se/bug/?i=15271
+ [192] = https://curl.se/bug/?i=15257
+ [193] = https://curl.se/bug/?i=15313
+ [194] = https://curl.se/bug/?i=15414
+ [195] = https://curl.se/bug/?i=15416
+ [196] = https://curl.se/bug/?i=15265
+ [197] = https://curl.se/bug/?i=15237
+ [198] = https://curl.se/bug/?i=15164
+ [199] = https://curl.se/bug/?i=15266
+ [200] = https://curl.se/bug/?i=15418
+ [201] = https://curl.se/bug/?i=15374
+ [202] = https://curl.se/bug/?i=15419
+ [203] = https://curl.se/bug/?i=15417
+ [204] = https://curl.se/bug/?i=15372
+ [205] = https://curl.se/bug/?i=15411
+ [206] = https://curl.se/bug/?i=15371
+ [207] = https://curl.se/bug/?i=15409
+ [208] = https://curl.se/bug/?i=14885
+ [209] = https://curl.se/bug/?i=15368
+ [210] = https://curl.se/bug/?i=15367
+ [211] = https://curl.se/bug/?i=15331
+ [212] = https://curl.se/bug/?i=15407
+ [213] = https://curl.se/bug/?i=15400
+ [214] = https://curl.se/bug/?i=15353
+ [215] = https://curl.se/bug/?i=15404
+ [216] = https://curl.se/bug/?i=15480
+ [217] = https://curl.se/bug/?i=15403
+ [218] = https://curl.se/bug/?i=15337
+ [219] = https://curl.se/bug/?i=15335
+ [220] = https://curl.se/bug/?i=15144
+ [221] = https://curl.se/bug/?i=15340
+ [222] = https://curl.se/bug/?i=15342
+ [223] = https://curl.se/bug/?i=15399
+ [224] = https://curl.se/bug/?i=15339
+ [225] = https://curl.se/bug/?i=15394
+ [226] = https://curl.se/bug/?i=15315
+ [227] = https://curl.se/bug/?i=15264
+ [228] = https://curl.se/bug/?i=15405
+ [229] = https://curl.se/bug/?i=15330
+ [230] = https://curl.se/bug/?i=15402
+ [231] = https://curl.se/bug/?i=15358
+ [232] = https://curl.se/bug/?i=15392
+ [233] = https://curl.se/bug/?i=15395
+ [234] = https://curl.se/bug/?i=15398
+ [235] = https://curl.se/bug/?i=15445
+ [236] = https://curl.se/bug/?i=15443
+ [238] = https://curl.se/bug/?i=15473
+ [239] = https://curl.se/bug/?i=15475
+ [240] = https://curl.se/bug/?i=15440
+ [241] = https://curl.se/bug/?i=15439
+ [242] = https://curl.se/bug/?i=15470
+ [243] = https://curl.se/bug/?i=15436
+ [244] = https://curl.se/bug/?i=15435
+ [245] = https://curl.se/bug/?i=15434
+ [246] = https://curl.se/bug/?i=15430
+ [247] = https://curl.se/bug/?i=15471
+ [248] = https://curl.se/bug/?i=15463
+ [249] = https://curl.se/bug/?i=15462
+ [250] = https://curl.se/bug/?i=15267
+ [251] = https://curl.se/bug/?i=15466
+ [252] = https://curl.se/bug/?i=15461
+ [253] = https://curl.se/bug/?i=15149
+ [254] = https://curl.se/bug/?i=15449
+ [255] = https://curl.se/bug/?i=15485
+ [256] = https://curl.se/bug/?i=15455
