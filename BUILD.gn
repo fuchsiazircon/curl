@@ -419,6 +419,9 @@ config("suppress_warnings") {
     "-Wno-conversion",
     "-Wno-implicit-fallthrough",
     "-Wno-unused-but-set-variable",
+
+    # TODO(https://fxbug.dev/432038197): update library to resolve this warning.
+    "-Wno-uninitialized-const-pointer",
   ]
 }
 
