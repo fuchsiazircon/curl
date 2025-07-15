@@ -419,6 +419,7 @@ config("suppress_warnings") {
     "-Wno-conversion",
     "-Wno-implicit-fallthrough",
     "-Wno-unused-but-set-variable",
+    "-Wno-uninitialized-const-pointer",
   ]
 }
 
