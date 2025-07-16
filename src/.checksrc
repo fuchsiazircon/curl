@@ -1,2 +1,5 @@
 enable STDERR
-enable STRNCPY
+banfunc snprintf
+banfunc sscanf
+banfunc strtol
+banfunc vsnprint
