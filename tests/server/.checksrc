@@ -1,1 +1,1 @@
-enable STRNCPY
+allowfunc strtoul
